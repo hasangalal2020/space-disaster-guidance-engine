@@ -15,7 +15,7 @@
   </a>
 </p>
 
-An open-source decision support engine designed to bridge space-based Earth Observation (EO) technologies with frontline disaster risk reduction (DRR) and humanitarian response operations.
+An open-source, vendor-neutral decision support engine designed to bridge space-based Earth Observation (EO) technologies with frontline disaster risk reduction (DRR) and humanitarian response operations.
 
 ---
 
@@ -24,33 +24,15 @@ Frontline emergency agencies often lack vendor-neutral tools to determine which 
 
 ---
 
-## Multi-Hazard Operational Matrix
-* **Floods:** SAR (C-band, L-band), High-Res Optical -> Inundation extent vectors.
-* **Earthquakes:** InSAR, Sub-meter Optical -> Damage Proxy Maps (DPM).
-* **Wildfires:** Short-Wave Infrared (SWIR), Thermal (TIR) -> Active fire perimeters.
-* **Droughts:** Optical/Near-Infrared (NDVI/NDWI), Soil Moisture -> Drought severity indices.
-* **Tropical Cyclones:** Passive Microwave, Scatterometer, GEO-IR -> Impact buffer zones.
-* **Landslides:** InSAR, Digital Elevation Models (DEM) -> Risk zoning corridors.
-* **Volcanic Crises:** Thermal Infrared, SAR Amplitude -> Ash-cloud advisories.
-* **Complex Emergencies:** VHR Optical, Nighttime Lights -> Logistics corridors.
+## Quickstart & Architecture Preview
 
----
+```python
+from sdge_engine import SpaceDisasterGuidanceEngine
 
-## Standards & Ethical Governance
-* **Disaster Management:** Aligned with the **UN Sendai Framework** and **UN-SPIDER** practices.
-* **Interoperability:** Structured for Common Alerting Protocol (CAP v1.2) and OGC standards.
-* **Ethically Aligned Design:** Integrated under socio-technical frameworks aligned with **IEEE Ethically Aligned Design (EAD)** principles for autonomous systems.
+# Initialize the guidance engine
+engine = SpaceDisasterGuidanceEngine()
 
----
-
-## Roadmap
-* [x] **Milestone 1:** Open Source Licensing (MIT) and Architecture Baseline.
-* [ ] **Milestone 2:** Machine-readable knowledge schema for all 8 disaster categories.
-* [ ] **Milestone 3:** Rule-based decision routing engine (Python Core).
-* [ ] **Milestone 4:** Automated EO data source connector (STAC / Open Catalogs).
-* [ ] **Milestone 5:** Web-based operational guidance dashboard and API endpoints.
-
----
-
-## License
-This project is licensed under the **MIT License** - see the [LICENSE](LICENSE) file for details.
+# Query operational guidance for an active flood crisis
+guidance = engine.evaluate_hazard(hazard_type="flood", phase="response")
+print(guidance["recommended_sensors"])
+# Output: ['SAR (C-band)', 'SAR (L-band)', 'High-Resolution Optical']
