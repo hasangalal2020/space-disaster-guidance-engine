@@ -13,21 +13,44 @@
   <a href="https://www.credential.net/67d7cec9-80f1-4b45-8885-1f94b71e0f4a">
     <img src="https://img.shields.io/badge/Ethics-IEEE%20Ethically%20Aligned%20Design%20(EAD)-7B1FA2.svg?style=flat-square" alt="IEEE SA EAD Recognition" />
   </a>
-  <img src="https://img.shields.io/badge/Architecture-Modular%20Decision%20Engine-orange.svg?style=flat-square" alt="Architecture" />
 </p>
 
-An open-source, vendor-neutral decision support engine designed to bridge space-based Earth Observation (EO) technologies with frontline disaster risk reduction (DRR) and humanitarian response operations.
+An open-source decision support engine designed to bridge space-based Earth Observation (EO) technologies with frontline disaster risk reduction (DRR) and humanitarian response operations.
 
 ---
 
 ## Executive Overview
-
-Frontline emergency agencies and disaster response teams frequently face a critical capability gap: while satellite observation data is increasingly abundant, translating complex orbital sensor outputs (SAR, multispectral, hyperspectral, thermal) into immediate, actionable operational guidance remains constrained by proprietary tools and fragmented protocols.
-
-The **Space Disaster Guidance Engine (SDGE)** provides an open, reproducible framework that automates the mapping between multi-hazard triggers and validated space resources across all disaster phases: **Mitigation, Preparedness, Response, and Recovery**.
+Frontline emergency agencies often lack vendor-neutral tools to determine which satellite resources, sensor bands, and actions to mobilize during crises. The **Space Disaster Guidance Engine (SDGE)** automates the mapping between multi-hazard triggers and validated space resources across all disaster phases: **Mitigation, Preparedness, Response, and Recovery**.
 
 ---
 
-## Core System Architecture
+## Multi-Hazard Operational Matrix
+* **Floods:** SAR (C-band, L-band), High-Res Optical -> Inundation extent vectors.
+* **Earthquakes:** InSAR, Sub-meter Optical -> Damage Proxy Maps (DPM).
+* **Wildfires:** Short-Wave Infrared (SWIR), Thermal (TIR) -> Active fire perimeters.
+* **Droughts:** Optical/Near-Infrared (NDVI/NDWI), Soil Moisture -> Drought severity indices.
+* **Tropical Cyclones:** Passive Microwave, Scatterometer, GEO-IR -> Impact buffer zones.
+* **Landslides:** InSAR, Digital Elevation Models (DEM) -> Risk zoning corridors.
+* **Volcanic Crises:** Thermal Infrared, SAR Amplitude -> Ash-cloud advisories.
+* **Complex Emergencies:** VHR Optical, Nighttime Lights -> Logistics corridors.
 
-SDGE processes heterogeneous disaster telemetry through structured inference layers:
+---
+
+## Standards & Ethical Governance
+* **Disaster Management:** Aligned with the **UN Sendai Framework** and **UN-SPIDER** practices.
+* **Interoperability:** Structured for Common Alerting Protocol (CAP v1.2) and OGC standards.
+* **Ethically Aligned Design:** Integrated under socio-technical frameworks aligned with **IEEE Ethically Aligned Design (EAD)** principles for autonomous systems.
+
+---
+
+## Roadmap
+* [x] **Milestone 1:** Open Source Licensing (MIT) and Architecture Baseline.
+* [ ] **Milestone 2:** Machine-readable knowledge schema for all 8 disaster categories.
+* [ ] **Milestone 3:** Rule-based decision routing engine (Python Core).
+* [ ] **Milestone 4:** Automated EO data source connector (STAC / Open Catalogs).
+* [ ] **Milestone 5:** Web-based operational guidance dashboard and API endpoints.
+
+---
+
+## License
+This project is licensed under the **MIT License** - see the [LICENSE](LICENSE) file for details.
